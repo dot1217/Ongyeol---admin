@@ -54,7 +54,7 @@ const modal=h=>{$("#mb").innerHTML=h;$("#modal").style.display="grid"},closeM=()
 let me,pf={},view="dash",_r={},MYP={role:"owner",perms:[]};
 const TP={rep:"reports",usr:"users",sus:"suspend",post:"moderate",bdg:"badges",ann:"announce",mnt:"maintenance",evt:"announce",poll:"announce",code:"badges",ctl:"maintenance",ntc:"announce",bw:"moderate"},PERMS=[["reports","🚨 신고 처리"],["suspend","⛔ 정지·해제"],["users","👥 사용자 관리"],["moderate","💬 신고된 대화·게시물 열람/삭제"],["announce","📢 공지·업데이트·실시간 메시지"],["maintenance","🛠️ 점검 모드"],["badges","🏅 뱃지"]];
 const can=p=>MYP.role=="owner"||MYP.perms.includes(p),navOk=n=>n[0]=="perm"?MYP.role=="owner":!TP[n[0]]||can(TP[n[0]]);
-const NAV=[["dash","📊","대시보드"],["rep","🚨","신고"],["usr","👥","사용자"],["sus","⛔","정지 목록"],["post","🖼️","게시물"],["bdg","🏅","뱃지"],["evt","📅","일정 · D-day"],["poll","🗳️","투표"],["code","🎁","쿠폰 코드"],["ctl","🎛️","제어 센터"],["music","🎵","음악 (BGM)"],["themes","🎨","테마 관리"],["ntc","📢","공지사항"],["bw","🚫","금칙어"],["perm","🔐","개발자 권한"],["ann","📢","공지 · 업데이트"],["mnt","🛠️","점검 모드"],["log","📜","활동 로그"]];
+const NAV=[["dash","📊","대시보드"],["rep","🚨","신고"],["usr","👥","사용자"],["sus","⛔","정지 목록"],["post","🖼️","게시물"],["bdg","🏅","뱃지"],["evt","📅","일정 · D-day"],["poll","🗳️","투표"],["code","🎁","쿠폰 코드"],["ctl","🎛️","제어 센터"],["music","🎵","음악 (BGM)"],["themes","🎨","테마 관리"],["ntc","📢","공지사항"],["bw","🚫","금칙어"],["perm","🔐","개발자 권한"],["ann","📢","공지 · 업데이트"],["mnt","🛠️","점검 모드"]];
 const avh=p=>`<div class="av" style="${p?.avatar_url?`background-image:url('${esc(p.avatar_url)}')`:""}">${p?.avatar_url?"":esc((p?.nickname||"?")[0])}</div>`;
 const nm=id=>pf[id]?`<b>${esc(pf[id].nickname)}</b> <small>@${esc(pf[id].username)}</small>`:"<small>(삭제된 사용자)</small>";
 const mk=s=>{const n=[...String(s??"")];if(n.length<=1)return"*";if(n.length==2)return n[0]+"*";const k=n.length>=6?2:1;return n.slice(0,k).join("")+"*".repeat(n.length-2*k)+n.slice(-k).join("")};
@@ -164,10 +164,6 @@ async themes(){await themeView()},
 async ntc(){await ntcView()},
 async bw(){await bwView()},
 
-async log(){const{data:ls}=await sb.from("admin_logs").select("*").order("id",{ascending:false}).limit(200);await need((ls||[]).flatMap(l=>[l.admin_id,l.target]));
- const L={suspend:"⛔ 정지",unsuspend:"✅ 정지 해제",report_resolved:"✔ 신고 처리",report_dismissed:"신고 기각",view_messages:"💬 메시지 열람",delete_message:"🗑 메시지 삭제",reset_profile:"♻ 프로필 초기화",announce:"📢 공지 발송",announce_end:"공지 종료",admin_message:"⚡ 실시간 메시지",set_features:"🚧 기능 차단 변경",set_welcome:"👋 환영 메시지",release_save:"🚀 배포 등록",release_live:"🚀 기능 배포",release_retracted:"↩ 기능 회수",release_draft:"배포 준비로 변경",release_rollout:"배포 노출 조정",release_delete:"배포 규칙 삭제",theme_release_live:"🎨 테마 배포",theme_release_retracted:"🎨 테마 회수",theme_release_draft:"🎨 테마 숨김",theme_reset:"🎨 테마 초기화",send_notice:"📨 개인 알림",add_banned:"🚫 금칙어 추가",del_banned:"금칙어 삭제",announce_save:"📢 공지 저장",announce_set:"공지 고정/숨김",announce_del:"공지 삭제",force_reload:"🔄 강제 새로고침",set_banner:"📌 상단 배너",create_event:"📅 일정 추가",delete_event:"일정 삭제",create_poll:"🗳️ 투표 생성",close_poll:"투표 종료/재개",delete_poll:"투표 삭제",create_code:"🎁 코드 생성",code_active:"코드 중지/재개",delete_code:"코드 삭제",set_perms:"🔐 권한 변경",add_admin:"🛡 개발자 추가",remove_admin:"개발자 제거",create_badge:"🏅 뱃지 생성",grant_badge:"🎁 뱃지 지급",revoke_badge:"뱃지 회수",grant_badge_all:"🌍 뱃지 전체 지급",delete_badge:"뱃지 삭제",delete_post:"🗑 게시물 삭제",publish_update:"✨ 업데이트 발행",maintenance_on:"🛠 점검 시작",maintenance_off:"점검 종료"};
- $("#v").innerHTML=`<h2>📜 활동 로그</h2><input placeholder="로그 검색" oninput="const q=this.value.toLowerCase();document.querySelectorAll('.lg').forEach(e=>e.style.display=e.textContent.toLowerCase().includes(q)?'':'none')" style="margin-bottom:12px">`
- +(ls||[]).map(l=>`<div class="card lg" style="padding:12px"><div class="row sp"><b>${L[l.action]||esc(l.action)}</b><small>${fmt(l.created_at)}</small></div><small>관리자 ${esc(pf[l.admin_id]?.nickname||"?")}${l.target?` → 대상 ${esc(pf[l.target]?.nickname||"?")}`:""}</small>${l.detail?`<div class="m">${esc(l.detail)}</div>`:""}</div>`).join("")}
 };
 
 /* ---------- 동작 ---------- */
@@ -291,10 +287,10 @@ async function themeView(){
  <div class="thtop">
   <div class="card" style="margin:0">
    <div class="row sp"><h3 style="font-size:17px">🚀 전체 유저 테마 배포</h3><span id="thStatus"></span></div>
-   <p class="m" style="margin:8px 0 12px;font-size:13px">마음에 드는 테마 카드를 고른 뒤 <b>전체 유저에게 배포</b>를 누르면 접속 중인 메신저에 바로 적용돼요. 배포 중에는 유저가 따로 고른 테마보다 관리자 테마가 우선해요.</p>
+   <p class="m" style="margin:8px 0 12px;font-size:13px">마음에 드는 테마 카드를 고른 뒤 <b>전체 유저에게 배포</b>를 누르면 접속 중인 메신저에 바로 적용돼요. 배포를 해제하면 모든 유저가 기본 온결 테마로 돌아가요.</p>
    <div class="row sp" style="background:var(--in);border-radius:14px;padding:12px;margin-bottom:12px"><div><small class="m">선택한 테마</small><div id="thPicked" style="font-weight:800;font-size:16px;margin-top:3px"></div></div><div id="thPickedSw" style="width:48px;height:48px;border-radius:14px;flex:none;border:1px solid var(--b)"></div></div>
-   <div class="thdeploy"><button class="btn deploybtn" id="thDeploy" onclick="deployTheme()">🚀 전체 유저에게 배포</button><button class="btn g" onclick="unforceTheme()">↩ 배포 해제 <small>(자유 선택 복귀)</small></button></div>
-   <p class="m" style="font-size:11px;margin-top:9px">해제하면 각 유저가 원래 골라 둔 테마로 바로 돌아가요.</p>
+   <div class="thdeploy"><button class="btn deploybtn" id="thDeploy" onclick="deployTheme()">🚀 전체 유저에게 배포</button><button class="btn g" onclick="unforceTheme()">↩ 배포 해제 <small>(기본 테마 복귀)</small></button></div>
+   <p class="m" style="font-size:11px;margin-top:9px">해제하면 모든 유저가 기본 온결 테마로 바로 돌아가요.</p>
   </div>
   <div class="preview-wrap"><div class="card" style="margin:0"><div class="row sp" style="margin-bottom:8px"><h3 style="font-size:15px">📱 메신저 실시간 미리보기</h3><small class="m" id="thPrevMeta"></small></div><div class="phone-prev" id="athprev"></div></div></div>
  </div>
@@ -317,11 +313,11 @@ function pickAdminTheme(id){if(!window.ONMAP[id])return;_selTheme=id;document.qu
 function updateThemeStatus(){
  const T=window.ONMAP[_selTheme]||window.ONTHEMES[0];if(!T)return;
  const on=!!GS?.theme_forced,cur=T&&GS?.theme_id?window.ONMAP[GS.theme_id]:null;
- const st=$("#thStatus");if(st)st.innerHTML=on?`<span class="statuspill live">🟢 배포 중 · ${cur?cur.emoji+" "+esc(cur.name):"테마"}${GS.theme_id===T.id?"":" (선택 전환 가능)"}</span>`:`<span class="statuspill">⚪ 배포 꺼짐 · 유저 자유 선택</span>`;
+ const st=$("#thStatus");if(st)st.innerHTML=on?`<span class="statuspill live">🟢 배포 중 · ${cur?cur.emoji+" "+esc(cur.name):"테마"}${GS.theme_id===T.id?"":" (선택 전환 가능)"}</span>`:`<span class="statuspill">⚪ 배포 꺼짐 · 기본 테마</span>`;
  const pick=$("#thPicked");if(pick)pick.textContent=`${T.emoji} ${T.name} ${on&&GS.theme_id===T.id?"· 현재 배포 중":""}`;
  const sw=$("#thPickedSw");if(sw)sw.style.background=`linear-gradient(135deg,${T.p},${T.p2})`;
  const d=$("#thDeploy");if(d){d.disabled=on&&GS.theme_id===T.id;d.textContent=on&&GS.theme_id===T.id?"✅ 지금 배포 중인 테마":"🚀 전체 유저에게 배포"}
- const b=document.querySelector(".thtop .card p.m:last-of-type");if(b&&on)b.innerHTML=`마지막 배포: <b>${fmt(GS.theme_updated_at)}</b> · 배포 해제를 누르면 유저 각자의 테마로 돌아가요.`;else if(b&&!on)b.innerHTML=`아직 강제 배포 중이 아니에요. 카드를 고르고 <b>🚀 전체 유저에게 배포</b>를 눌러 주세요.`;
+ const b=document.querySelector(".thtop .card p.m:last-of-type");if(b&&on)b.innerHTML=`마지막 배포: <b>${fmt(GS.theme_updated_at)}</b> · 배포 해제를 누르면 모든 유저가 기본 테마로 돌아가요.`;else if(b&&!on)b.innerHTML=`아직 강제 배포 중이 아니에요. 카드를 고르고 <b>🚀 전체 유저에게 배포</b>를 눌러 주세요.`;
  const gsb=$("#gsb");if(gsb)gsb.outerHTML=gsNotice(); // no-op if absent
 }
 function renderAdminThemePreview(){
@@ -339,7 +335,7 @@ async function unforceTheme(){
  if(!GS?.theme_forced)return toast("이미 배포 해제 상태예요");
  const r=await gsSave({theme_forced:false,theme_updated_at:new Date().toISOString(),theme_updated_by:me?.id||null});
  updateThemeStatus();const g=$("#gsb");if(g)g.outerHTML=gsNotice();
- toast(r.ok?"↩ 배포 해제 — 유저 각자의 테마로 복귀":"로컬에서 배포를 해제했어요");
+ toast(r.ok?"↩ 배포 해제 — 기본 테마로 복귀":"로컬에서 배포를 해제했어요");
 }
 
 /* ── 🎵 음악(BGM) 관리 ── */
