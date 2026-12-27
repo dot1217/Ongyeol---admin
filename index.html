@@ -4,6 +4,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='20' fill='%231b1d2a'/%3E%3Cpath d='M32 14a18 18 0 1 0 8 34l8 4-2-9A18 18 0 0 0 32 14z' fill='none' stroke='white' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='4' fill='white'/%3E%3C/svg%3E">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="themes.js"></script>
+<script src="fx.js"></script>
 <style>
 :root{--bg:#f4f5fa;--c:#fff;--t:#1b1d2a;--m:#7a7f95;--p:#5b5bf0;--p2:#8b5cf6;--b:#e4e6ef;--red:#ef4444;--ok:#16a34a;--warn:#d97706;--in:#f0f2f8}
 [data-t=dark]{--bg:#0e0f15;--c:#171923;--t:#eceef7;--m:#8d93aa;--b:#262a3a;--in:#1f2230}
@@ -40,6 +41,30 @@ small,.m{color:var(--m)}.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{padding
 .thtop{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(270px,.85fr);gap:14px;align-items:start}.thdeploy{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.deploybtn{font-size:16px;padding:13px 20px;border-radius:14px;box-shadow:0 8px 20px color-mix(in srgb,var(--p) 35%,transparent)}.deploybtn:disabled{box-shadow:none}.statuspill{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:4px 10px;border-radius:20px;background:var(--in);font-weight:600}.statuspill.live{background:#dcfce7;color:#166534;background:color-mix(in srgb,var(--ok) 18%,transparent)}.preview-wrap{position:sticky;top:18px}.phone-prev{border-radius:28px;border:7px solid #1b1d2a;overflow:hidden;min-height:330px;padding:16px 12px 54px;position:relative;display:flex;flex-direction:column;gap:7px;box-shadow:0 15px 35px #0002;background-attachment:local;background-repeat:repeat}.phone-prev .phead{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:14px;backdrop-filter:blur(8px)}.phone-prev .pav{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:15px}.phone-prev .pb1,.phone-prev .pb2{font-size:12px;padding:8px 11px;max-width:83%;word-break:break-word}.phone-prev .pb1{align-self:flex-start;border-radius:calc(var(--ont-r) * .25) var(--ont-r) var(--ont-r) var(--ont-r)}.phone-prev .pb2{align-self:flex-end;border-radius:var(--ont-r) var(--ont-r) calc(var(--ont-r) * .25) var(--ont-r)}.phone-prev .pinput{position:absolute;left:10px;right:10px;bottom:10px;border-radius:20px;padding:9px 12px;font-size:11px;backdrop-filter:blur(8px)}.phone-prev .pstamp{position:absolute;left:12px;right:12px;top:62px;text-align:center;font-size:9px;letter-spacing:.04em;opacity:.75}.thfilter{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:10px 0}.thfilter input{max-width:260px}.thfilter .chips{flex:1;min-width:220px}.thcount{font-size:12px;color:var(--m)}
 .mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mgrid .full{grid-column:1/-1}.volrow{display:flex;align-items:center;gap:10px}.volrow input{padding:0}.volrow b{min-width:42px;text-align:right}.onoff{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:14px;background:var(--in)}.switch{width:50px;height:28px;border-radius:20px;background:#cbd5e1;position:relative;transition:.2s;flex:none}.switch:after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s;box-shadow:0 1px 4px #0003}.switch.on{background:var(--p)}.switch.on:after{left:25px}.player{background:var(--in);border-radius:14px;padding:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.player .now{flex:1;min-width:150px;font-size:13px}.player .now b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tryp{width:100%;height:120px;border:0;border-radius:12px;background:#000}.srcseg{display:flex;gap:6px;flex-wrap:wrap}.srcseg button{flex:1;padding:8px;border-radius:10px;background:var(--in);border:1px solid var(--b);font-size:12px}.srcseg button.on{background:var(--p);color:#fff;border-color:var(--p)}
 @media(max-width:820px){.thtop{grid-template-columns:1fr}.preview-wrap{position:static}.mgrid{grid-template-columns:1fr}.thgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.deploybtn{width:100%}}
+
+/* ── ✨ 화면 전체 이펙트 ── */
+.fxgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:12px;margin-bottom:12px}
+.fxnow{display:flex;gap:12px;align-items:center;background:var(--in);border-radius:14px;padding:12px;margin-top:10px}
+.fxnow-em{font-size:34px;flex:none;filter:drop-shadow(0 4px 10px #0002)}
+.fxcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:10px;margin-top:12px}
+.fxcard{border:1.5px solid var(--b);border-radius:16px;padding:12px;background:var(--in);display:flex;flex-direction:column;gap:6px;text-align:left;transition:transform .15s,border-color .15s,box-shadow .15s}
+.fxcard:hover{transform:translateY(-2px);border-color:var(--p);box-shadow:0 8px 22px color-mix(in srgb,var(--p) 22%,transparent)}
+.fxcard .ic{font-size:30px;line-height:1}
+.fxcard b{font-size:15px}
+.fxcard small{font-size:11px;color:var(--m);line-height:1.4;flex:1}
+.fxcard .fxbtns{display:flex;gap:6px;margin-top:4px}
+.fxcard .fxbtns .btn{flex:1;padding:7px 8px;font-size:12px}
+.fxcard .fxbtns .pv{flex:none;width:40px;padding:7px 0}
+.fxstage{position:relative;overflow:hidden;border-radius:18px;min-height:300px;margin-top:12px;background:radial-gradient(circle at 50% 18%,#26305c,#0b0e1c 72%);border:1px solid var(--b)}
+.fxstage-hint{position:absolute;inset:0;display:grid;place-items:center;color:#9aa6dd;font-size:13px;text-align:center;padding:20px;transition:opacity .25s;pointer-events:none;line-height:1.6}
+.fxemoji-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.fxemoji-chips .chip{font-size:15px;padding:7px 12px}
+.fxbanner-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.fxbanner-row input{flex:1;min-width:180px}
+#fxFullStop{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;display:none;gap:10px;align-items:center;background:#111827ee;color:#fff;border-radius:24px;padding:8px 10px 8px 16px;box-shadow:0 10px 30px #0006}
+#fxFullStop.on{display:flex}
+.qzprev{display:flex;flex-direction:column;gap:8px}.qzprev b{font-size:16px;line-height:1.4}
+@media(max-width:820px){.fxgrid{grid-template-columns:1fr}.fxcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head><body>
 <div id="root"></div><div id="modal"><div id="mb"></div></div><div id="toast"></div>
 <script>
@@ -54,7 +79,7 @@ const modal=h=>{$("#mb").innerHTML=h;$("#modal").style.display="grid"},closeM=()
 let me,pf={},view="dash",_r={},MYP={role:"owner",perms:[]};
 const TP={rep:"reports",usr:"users",sus:"suspend",post:"moderate",bdg:"badges",ann:"announce",mnt:"maintenance",evt:"announce",poll:"announce",code:"badges",ctl:"maintenance",ntc:"announce",bw:"moderate"},PERMS=[["reports","🚨 신고 처리"],["suspend","⛔ 정지·해제"],["users","👥 사용자 관리"],["moderate","💬 신고된 대화·게시물 열람/삭제"],["announce","📢 공지·업데이트·실시간 메시지"],["maintenance","🛠️ 점검 모드"],["badges","🏅 뱃지"]];
 const can=p=>MYP.role=="owner"||MYP.perms.includes(p),navOk=n=>n[0]=="perm"?MYP.role=="owner":!TP[n[0]]||can(TP[n[0]]);
-const NAV=[["dash","📊","대시보드"],["rep","🚨","신고"],["usr","👥","사용자"],["sus","⛔","정지 목록"],["post","🖼️","게시물"],["bdg","🏅","뱃지"],["evt","📅","일정 · D-day"],["poll","🗳️","투표"],["code","🎁","쿠폰 코드"],["ctl","🎛️","제어 센터"],["music","🎵","음악 (BGM)"],["themes","🎨","테마 관리"],["ntc","📢","공지사항"],["bw","🚫","금칙어"],["perm","🔐","개발자 권한"],["ann","📢","공지 · 업데이트"],["mnt","🛠️","점검 모드"]];
+const NAV=[["dash","📊","대시보드"],["rep","🚨","신고"],["usr","👥","사용자"],["sus","⛔","정지 목록"],["post","🖼️","게시물"],["bdg","🏅","뱃지"],["evt","📅","일정 · D-day"],["poll","🗳️","투표"],["code","🎁","쿠폰 코드"],["ctl","🎛️","제어 센터"],["music","🎵","음악 (BGM)"],["themes","🎨","테마 관리"],["fx","✨","이펙트"],["ntc","📢","공지사항"],["bw","🚫","금칙어"],["perm","🔐","개발자 권한"],["ann","📢","공지 · 업데이트"],["mnt","🛠️","점검 모드"]];
 const avh=p=>`<div class="av" style="${p?.avatar_url?`background-image:url('${esc(p.avatar_url)}')`:""}">${p?.avatar_url?"":esc((p?.nickname||"?")[0])}</div>`;
 const nm=id=>pf[id]?`<b>${esc(pf[id].nickname)}</b> <small>@${esc(pf[id].username)}</small>`:"<small>(삭제된 사용자)</small>";
 const mk=s=>{const n=[...String(s??"")];if(n.length<=1)return"*";if(n.length==2)return n[0]+"*";const k=n.length>=6?2:1;return n.slice(0,k).join("")+"*".repeat(n.length-2*k)+n.slice(-k).join("")};
@@ -79,7 +104,7 @@ function shell(){$("#root").innerHTML=`<aside><div class="brand"><svg width="34"
  +NAV.filter(navOk).map(n=>`<button data-v="${n[0]}" onclick="go('${n[0]}')">${n[1]} ${n[2]}${n[0]=="rep"?'<i class="bdg r" id="rb"></i>':""}</button>`).join("")
  +`<div class="sp"></div><button onclick="document.documentElement.dataset.t=document.documentElement.dataset.t=='dark'?'light':'dark';store.set('adm_t',document.documentElement.dataset.t)">🌙 다크 모드</button><button onclick="sb.auth.signOut().then(()=>location.reload())">🚪 로그아웃</button></aside><main id="v"></main>`;badge();go("dash")}
 async function badge(){const{count}=await sb.from("reports").select("*",{count:"exact",head:true}).eq("status","open");const b=$("#rb");if(b)b.textContent=count||""}
-async function go(v){view=v;document.querySelectorAll("aside button[data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v==v));$("#v").innerHTML='<p class="m">불러오는 중…</p>';try{await V[v]();if(v=="dash")dashExtra()}catch(e){$("#v").innerHTML='<p class="m">불러오지 못했어요: '+esc(e.message)+'</p>'}}
+async function go(v){if(view==="fx"&&v!=="fx"&&typeof stopPreviewFx==="function"){try{stopPreviewFx()}catch(e){}}view=v;document.querySelectorAll("aside button[data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v==v));$("#v").innerHTML='<p class="m">불러오는 중…</p>';try{await V[v]();if(v=="dash")dashExtra()}catch(e){$("#v").innerHTML='<p class="m">불러오지 못했어요: '+esc(e.message)+'</p>'}}
 const refresh=()=>go(view);
 
 /* ---------- 화면들 ---------- */
@@ -160,6 +185,7 @@ async ctl(){const{data:c}=await sb.from("app_config").select("*").eq("id",1).sin
  <div class="card"><h3>👋 환영 메시지</h3><p class="m" style="margin:6px 0">접속했을 때 한 번 뜨는 안내예요. 내용을 바꾸면 모두에게 다시 한 번 떠요.</p><label>제목</label><input id="wt" maxlength="60" value="${esc(c.welcome_title||"")}"><label>내용</label><textarea id="wb" rows="3" maxlength="600">${esc(c.welcome_body||"")}</textarea><div class="row" style="margin-top:12px"><button class="btn" onclick="setWelcome(true)">저장</button><button class="btn g" onclick="setWelcome(false)">내리기</button></div></div>`},
 
 async music(){await musicView()},
+async fx(){await fxView()},
 async themes(){await themeView()},
 async ntc(){await ntcView()},
 async bw(){await bwView()},
@@ -258,7 +284,7 @@ async function setMnt(f){const sv=$("#ms").value,ev=$("#mend").value,s=sv?new Da
 
 /* ===================== 🎵 음악(BGM) · 🎨 테마 강제 배포 ===================== */
 let GS=null,GS_ERR="",GS_CH=null,_selTheme="",_tcat="all",_bgmSrc="url",_bgmOnDraft=false,_bgmPreview=null,_uploadedUrl="",_bgmPreviewTimer=null;
-const GS_DEF={id:1,theme_forced:false,theme_id:null,theme_updated_at:null,bgm_on:false,bgm_title:"",bgm_artist:"",bgm_url:"",bgm_youtube:"",bgm_volume:45,bgm_loop:true,bgm_updated_at:null};
+const GS_DEF={id:1,theme_forced:false,theme_id:null,theme_updated_at:null,bgm_on:false,bgm_title:"",bgm_artist:"",bgm_url:"",bgm_youtube:"",bgm_volume:45,bgm_loop:true,bgm_updated_at:null,fx_type:null,fx_id:null,fx_duration:0,fx_at:null,fx_by:null,fx_emoji:null,fx_banner_on:false,fx_banner_text:"",fx_banner_at:null,fx_quiz_on:false,fx_quiz_id:null,fx_quiz_data:null,fx_quiz_at:null};
 const gsNorm=d=>Object.assign({},GS_DEF,d||{});
 const gsLocal=()=>{try{return JSON.parse(store.get("ong_gs_local")||"null")}catch{return null}};
 const gsNotice=()=>GS_ERR?`<div class="gslive on">⚠️ Supabase 전역 설정 테이블에 연결하지 못했어요. 지금은 이 브라우저에만 저장돼요. <b>supabase_setup.sql</b>을 실행한 뒤 다시 시도해 주세요. <small>(${esc(GS_ERR)})</small></div>`:"";
@@ -276,7 +302,7 @@ async function gsSave(patch){
 }
 function gsChan(){
  if(GS_CH)return;
- try{GS_CH=sb.channel("adm_gs").on("postgres_changes",{event:"*",schema:"public",table:"ongyeol_global_settings"},e=>{if(e.new){GS=gsNorm(e.new);GS_ERR="";if(view==="themes")updateThemeStatus();if(view==="music")updateMusicStatus()}}).subscribe()}catch{}
+ try{GS_CH=sb.channel("adm_gs").on("postgres_changes",{event:"*",schema:"public",table:"ongyeol_global_settings"},e=>{if(e.new){GS=gsNorm(e.new);GS_ERR="";if(view==="themes")updateThemeStatus();if(view==="music")updateMusicStatus();if(view==="fx")updateFxStatus()}}).subscribe()}catch{}
 }
 
 /* ── 🎨 테마 관리: 100개 탐색 + 클릭 후 전체 배포 ── */
@@ -414,6 +440,171 @@ function previewBgm(){
   const ifr=document.createElement("iframe");ifr.className="tryp";ifr.allow="autoplay; encrypted-media; picture-in-picture";ifr.src=`https://www.youtube.com/embed/${c.yt}?enablejsapi=1&playsinline=1&controls=1&loop=${c.loop?1:0}&playlist=${c.yt}${c.loop?"&autoplay=0":""}`;box.innerHTML="";box.append(ifr);_bgmPreview={type:"youtube",iframe:ifr};if(m)m.textContent="YouTube 미리듣기 — 재생 버튼을 눌러 주세요";_bgmPreviewTimer=setTimeout(()=>{try{ifr.contentWindow.postMessage(JSON.stringify({event:"command",func:"setVolume",args:[c.vol]}),"*")}catch{}},1200);
  }
 }
+
+
+/* ===================== ✨ 화면 전체 이펙트 (관리자 → 전 유저) ===================== */
+let _fxDur=10,_fxEmojiPreset="💣",_fxEmojiCustom="",_fxLastPrev=null,_fxPrevTimer=null,_fxQuizMode="choice";
+const FX_DURS=[[5,"5초"],[10,"10초"],[20,"20초"],[0,"♾️ 계속 켜두기"]];
+const fxIdNew=()=>"fx-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,7);
+function setFxDur(d){_fxDur=d;document.querySelectorAll("#fxdur .chip").forEach(b=>b.classList.toggle("on",+b.dataset.d===d))}
+function setFxEmojiPreset(e){_fxEmojiPreset=e;_fxEmojiCustom="";const inp=$("#fxEmojiCustom");if(inp)inp.value="";document.querySelectorAll("#fxemojiPresets .chip").forEach(b=>b.classList.toggle("on",b.dataset.e===e));const b=$("#fxBombNow");if(b)b.textContent=fxBombEmoji()}
+function onFxEmojiCustom(v){_fxEmojiCustom=(v||"").trim();if(_fxEmojiCustom)document.querySelectorAll("#fxemojiPresets .chip").forEach(b=>b.classList.remove("on"));const b=$("#fxBombNow");if(b)b.textContent=fxBombEmoji()}
+function fxBombEmoji(){const em=String(_fxEmojiCustom||_fxEmojiPreset||"💣").trim();return em||"💣"}
+function setFxQuizMode(m){_fxQuizMode=m;const c=$("#fxQuizChoiceWrap"),t=$("#fxQuizTextWrap");if(c)c.style.display=m==="choice"?"block":"none";if(t)t.style.display=m==="text"?"block":"none";document.querySelectorAll("#fxQuizMode .chip").forEach(b=>b.classList.toggle("on",b.dataset.m===m))}
+function fxRefreshQuizFields(){const cs=[1,2,3,4].map(i=>($("#fxQuizC"+i)?.value||"").trim());let n=0;for(let i=0;i<4;i++){if(cs[i])n=i+1}const sel=$("#fxQuizAns");if(sel){[...sel.options].forEach(o=>{o.disabled=+o.value>Math.max(2,n)});if(+sel.value>Math.max(2,n))sel.value="1"}}
+async function fxView(){
+ if(!GS)await loadGS();
+ if(!$("#fxFullStop")){const fs=document.createElement("div");fs.id="fxFullStop";fs.innerHTML='<span style="font-size:13px;font-weight:700">👁 전체 화면 미리보기 중</span><button class="btn g sm" onclick="stopPreviewFx()">⏹ 정지 (Esc)</button>';document.body.appendChild(fs)}
+ const D=(window.ONFX?ONFX.DEFS:[]);
+ const cards=D.filter(d=>d.id!=="emojibomb"&&d.id!=="banner").map(d=>`<div class="fxcard" data-fx="${d.id}"><span class="ic">${d.emoji}</span><b>${d.emoji} ${esc(d.name)}</b><small>${esc(d.desc)}</small><div class="fxbtns"><button class="btn" onclick="fireFx('${d.id}')">🚀 전체 발사</button><button class="btn g pv" title="미리보기" aria-label="${esc(d.name)} 미리보기" onclick="previewFx('${d.id}')">👁</button></div></div>`).join("");
+ $("#v").innerHTML=`<h2>✨ 화면 전체 이펙트 <button class="btn g sm" onclick="refresh()">↻ 새로고침</button></h2>${gsNotice()}
+ <p class="m" style="margin:-8px 0 12px;font-size:12px">버튼을 누르면 <b>지금 접속한 모든 유저의 메신저 화면</b>에 이펙트가 바로 퍼져요. 눌러도 이 페이지는 그대로 머물러요. (접속 중이 아닌 유저는 다음에 들어올 때 아직 남아 있는 이펙트만 봐요)</p>
+ <div class="fxgrid">
+  <div class="card" style="margin:0"><div class="row sp"><h3 style="font-size:17px">📡 지금 쏘고 있는 이펙트</h3><span id="fxStatusPill"></span></div><div id="fxStatusBody"></div><div id="fxBannerState" style="margin-top:8px;font-size:13px"></div>
+   <div class="row" style="margin-top:12px"><button class="btn red" id="fxStopBtn" onclick="stopFxAll()">⏹ 이펙트 끄기</button><button class="btn g" onclick="stopBannerSend()">⏹ 전광판 끄기</button><button class="btn g" onclick="stopQuizSend()">⏹ 퀴즈 끄기</button></div>
+  </div>
+  <div class="card" style="margin:0"><h3 style="font-size:17px">⏱ 지속 시간</h3><div class="chips" id="fxdur" style="margin-top:10px">${FX_DURS.map(x=>`<button class="chip ${_fxDur===x[0]?"on":""}" data-d="${x[0]}" onclick="setFxDur(${x[0]})">${x[1]}</button>`).join("")}</div>
+   <small class="m" style="display:block;margin-top:8px">이 시간이 지나면 모든 화면에서 자동으로 사라져요. ‘계속 켜두기’는 <b>이펙트 끄기</b>를 누를 때까지 유지돼요.</small>
+  </div>
+ </div>
+ <div class="card"><div class="row sp"><h3 style="font-size:17px">🎇 이펙트 쏘기</h3><small class="m">👁 = 아래 미리보기 무대에서 먼저 보기</small></div>
+  <div class="fxcards">${cards}</div>
+ </div>
+ <div class="card"><h3 style="font-size:17px">💣 이모지 폭탄</h3><p class="m" style="margin:6px 0;font-size:12px">고른 이모지가 모든 접속자 화면에 거대하게 펑펑 터지며 날아다녀요.</p>
+  <div class="fxemoji-chips" id="fxemojiPresets">${(window.ONFX?ONFX.EMOJI_PRESETS:[]).map(p=>`<button class="chip ${_fxEmojiPreset===p.e&&!_fxEmojiCustom?"on":""}" data-e="${p.e}" onclick="setFxEmojiPreset('${p.e}')">${p.label}</button>`).join("")}</div>
+  <div class="fxbanner-row" style="margin-top:10px"><input id="fxEmojiCustom" maxlength="30" placeholder="직접 입력 (예: 🐸🐷🦖)" value="${esc(_fxEmojiCustom)}" oninput="onFxEmojiCustom(this.value)"></div>
+  <div class="row" style="margin-top:10px"><button class="btn" onclick="fireFx('emojibomb')">🚀 이모지 폭탄 발사</button><button class="btn g" onclick="previewFx('emojibomb')">👁 미리보기</button><span class="m" style="font-size:12px">지금 고른 이모지: <b id="fxBombNow">${esc(fxBombEmoji())}</b></span></div>
+ </div>
+ <div class="card"><h3 style="font-size:17px">📟 타자 치는 전광판</h3><p class="m" style="margin:6px 0;font-size:12px">메신저 맨 위에 네온 전광판이 떠서 한 글자씩 톡톡 쳐져요. 같은 문구를 다시 보내도 새로 타이핑돼요.</p>
+  <div class="fxbanner-row"><input id="fxBannerText" maxlength="60" placeholder="예: 🎉 오늘 밤 9시 온결 깜짝 이벤트 시작!" value="${esc((GS&&GS.fx_banner_text)||"")}"><button class="btn" onclick="sendBanner()">📟 전광판 송출</button><button class="btn g" onclick="previewBanner()">👁 미리보기</button><button class="btn red" onclick="stopBannerSend()">⏹ 전광판 끄기</button></div>
+ </div>
+ <div class="card"><h3 style="font-size:17px">🧠 실시간 퀴즈 팝업</h3><p class="m" style="margin:6px 0;font-size:12px">모든 접속자 화면에 퀴즈 팝업이 떠요. 정답을 맞히면 폭죽·컨페티와 함께 아래 <b>보상 칭호</b>를 받아요.</p>
+  <label>질문 *</label><input id="fxQuizQ" maxlength="120" placeholder="예: 온결 메신저에서 ‘오늘의 테마’를 바꿀 수 있는 사람은?">
+  <label>답안 방식</label><div class="chips" id="fxQuizMode"><button class="chip ${_fxQuizMode==="choice"?"on":""}" data-m="choice" onclick="setFxQuizMode('choice')">객관식 (보기 2~4개)</button><button class="chip ${_fxQuizMode==="text"?"on":""}" data-m="text" onclick="setFxQuizMode('text')">주관식 (직접 입력)</button></div>
+  <div id="fxQuizChoiceWrap" style="display:${_fxQuizMode==="choice"?"block":"none"}">
+   <label>보기 (앞의 두 개는 필수, 3·4번은 비워두면 안 나와요)</label>
+   <input id="fxQuizC1" maxlength="60" placeholder="보기 1 (필수)" style="margin-bottom:6px" oninput="fxRefreshQuizFields()"><input id="fxQuizC2" maxlength="60" placeholder="보기 2 (필수)" style="margin-bottom:6px" oninput="fxRefreshQuizFields()"><input id="fxQuizC3" maxlength="60" placeholder="보기 3 (선택)" style="margin-bottom:6px" oninput="fxRefreshQuizFields()"><input id="fxQuizC4" maxlength="60" placeholder="보기 4 (선택)" oninput="fxRefreshQuizFields()">
+   <label>정답 번호</label><select id="fxQuizAns"><option value="1">1번 보기</option><option value="2">2번 보기</option><option value="3">3번 보기</option><option value="4">4번 보기</option></select>
+  </div>
+  <div id="fxQuizTextWrap" style="display:${_fxQuizMode==="text"?"block":"none"}"><label>주관식 정답 (띄어쓰기·대소문자는 무시하고 채점)</label><input id="fxQuizAnsText" maxlength="60" placeholder="예: 로무"></div>
+  <label>보상 칭호 (정답을 맞히면 ‘오늘의 칭호’로 받아요)</label><input id="fxQuizTitle" maxlength="30" placeholder="예: 🧠 온결 퀴즈왕" value="🧠 온결 퀴즈왕">
+  <label>보상 이모지 (선택)</label><input id="fxQuizEmoji" maxlength="8" placeholder="🧠" value="🧠" style="max-width:120px">
+  <div class="row" style="margin-top:12px"><button class="btn" onclick="sendQuiz()">🧠 전 유저 퀴즈 발사</button><button class="btn g" onclick="previewQuiz()">👁 미리보기</button><button class="btn red" onclick="stopQuizSend()">⏹ 퀴즈 끄기</button></div>
+  <div id="fxQuizStatus" style="margin-top:10px"></div>
+ </div>
+ <div class="card"><div class="row sp"><h3 style="font-size:17px">👁 미리보기 무대</h3><div class="row"><button class="btn g sm" onclick="previewFull()">⛶ 전체 화면으로 미리보기</button><button class="btn g sm" onclick="stopPreviewFx()">⏹ 미리보기 정지</button></div></div>
+  <div id="fxStage" class="fxstage"><div class="fxstage-hint" id="fxStageHint">👁 위 카드에서 <b>[👁]</b>를 누르면 여기서 미리 볼 수 있어요.<br>관리자 화면은 그대로 있고 유저에게는 아무것도 가지 않아요.</div></div>
+ </div>`;
+ updateFxStatus();updateQuizStatus();
+ if(window._fxTick)clearInterval(window._fxTick);
+ window._fxTick=setInterval(()=>{if(view==="fx"){updateFxStatus();updateQuizStatus()}},1000);
+}
+function fxWho(uid){if(!uid)return "관리자";const p=pf[uid];return p?esc(p.nickname):"관리자"}
+function updateFxStatus(){
+ if(view!=="fx")return;
+ const g=GS||{},now=Date.now(),pill=$("#fxStatusPill"),body=$("#fxStatusBody");if(!pill||!body)return;
+ const active=window.ONFX&&ONFX.gsActive(g,now);
+ if(active){
+  const D=ONFX.def(g.fx_type)||{emoji:"✨",name:g.fx_type};
+  let rem;
+  if((+g.fx_duration||0)>0){const left=Math.max(0,Math.ceil((Date.parse(g.fx_at||"")+g.fx_duration*1000-now)/1000));rem=left+"초 남음"}
+  else rem="계속 켜두기 (끄기 전까지)";
+  pill.innerHTML='<span class="statuspill live">🟢 발사 중</span>';
+  body.innerHTML=`<div class="fxnow"><span class="fxnow-em">${D.emoji}</span><div><b>${D.emoji} ${esc(D.name)}</b>${g.fx_type==="emojibomb"&&g.fx_emoji?` <span style="font-size:18px">${esc(g.fx_emoji)}</span>`:""}<br><small class="m">${esc(rem)}${g.fx_at?" · "+fmt(g.fx_at)+" 발사":""} · ${fxWho(g.fx_by)}</small></div></div>`;
+ }else{
+  pill.innerHTML='<span class="statuspill">⚪ 꺼짐</span>';
+  body.innerHTML='<p class="m" style="margin:8px 0">지금 쏘고 있는 이펙트가 없어요.</p>';
+ }
+ const ban=g.fx_banner_on&&String(g.fx_banner_text||"").trim();
+ const st=$("#fxBannerState");
+ if(st)st.innerHTML=ban?`<span class="statuspill live">🟢 전광판 송출 중</span> <b>“${esc(g.fx_banner_text)}”</b>${g.fx_banner_at?` <small class="m">· ${fmt(g.fx_banner_at)}</small>`:""}`:'<span class="statuspill">⚪ 전광판 꺼짐</span>';
+}
+function updateQuizStatus(){
+ if(view!=="fx")return;
+ const el=$("#fxQuizStatus");if(!el)return;
+ const g=GS||{},d=g.fx_quiz_data;
+ if(g.fx_quiz_on&&d&&d.q){el.innerHTML=`<span class="statuspill live">🟢 퀴즈 진행 중</span> <b>${esc(d.q)}</b> <small class="m">${d.mode==="text"?"주관식":"객관식"} · 보상 ${esc((d.emoji||"🧠")+" "+(d.title||"칭호"))}${g.fx_quiz_at?" · "+fmt(g.fx_quiz_at):""}</small>`}
+ else el.innerHTML='<span class="statuspill">⚪ 진행 중인 퀴즈 없음</span>';
+}
+async function fireFx(type){
+ const D=window.ONFX&&ONFX.def(type);if(!D)return toast("알 수 없는 이펙트예요");
+ const patch={fx_type:type,fx_id:fxIdNew(),fx_duration:+_fxDur||0,fx_at:new Date().toISOString(),fx_by:me?.id||null};
+ if(type==="emojibomb"){const em=fxBombEmoji();if(!em)return toast("터뜨릴 이모지를 골라 주세요");patch.fx_emoji=em}
+ const r=await gsSave(patch);updateFxStatus();
+ const durTxt=(+_fxDur||0)>0?` (${_fxDur}초)`:" (계속)";
+ toast(r.ok?D.toast+durTxt:"로컬에만 저장했어요. Supabase 연결을 확인해 주세요");
+}
+async function stopFxAll(){
+ const r=await gsSave({fx_type:null,fx_id:null,fx_duration:0,fx_at:null,fx_by:null});
+ updateFxStatus();toast(r.ok?"⏹ 모든 화면의 이펙트를 껐어요":"로컬에서 이펙트를 껐어요");
+}
+async function sendBanner(){
+ const t=($("#fxBannerText")?.value||"").trim();if(!t)return toast("전광판에 보낼 문구를 입력하세요");
+ const r=await gsSave({fx_banner_on:true,fx_banner_text:t.slice(0,80),fx_banner_at:new Date().toISOString(),fx_banner_by:me?.id||null});
+ updateFxStatus();toast(r.ok?"📟 전광판 송출! 모든 메신저 위쪽에 타자처럼 쳐져요":"로컬에만 저장했어요. Supabase 연결을 확인해 주세요");
+}
+async function stopBannerSend(){
+ const r=await gsSave({fx_banner_on:false,fx_banner_text:"",fx_banner_at:new Date().toISOString()});
+ updateFxStatus();toast(r.ok?"⏹ 모든 화면의 전광판을 껐어요":"로컬에서 전광판을 껐어요");
+}
+function collectQuiz(){
+ const q=($("#fxQuizQ")?.value||"").trim();if(!q)return {err:"퀴즈 질문을 입력하세요"};
+ const title=($("#fxQuizTitle")?.value||"").trim()||"🧠 온결 퀴즈왕",emoji=($("#fxQuizEmoji")?.value||"").trim()||"🧠";
+ if(_fxQuizMode==="text"){const a=($("#fxQuizAnsText")?.value||"").trim();if(!a)return {err:"주관식 정답을 입력하세요"};return {q,mode:"text",choices:[],ansText:a,title,emoji}}
+ const cs=[1,2,3,4].map(i=>($("#fxQuizC"+i)?.value||"").trim());
+ if(!cs[0]||!cs[1])return {err:"보기를 최소 2개(1·2번) 입력하세요"};
+ if(cs[3]&&!cs[2])return {err:"보기 3을 먼저 채워 주세요"};
+ const choices=cs.filter(Boolean),ans=+($("#fxQuizAns")?.value||1)-1;
+ if(ans<0||ans>=choices.length)return {err:"정답 번호가 실제 보기 개수를 넘었어요"};
+ return {q,mode:"choice",choices,ans,title,emoji};
+}
+async function sendQuiz(){
+ const d=collectQuiz();if(d.err)return toast(d.err);
+ const r=await gsSave({fx_quiz_on:true,fx_quiz_id:"qz-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,6),fx_quiz_data:d,fx_quiz_at:new Date().toISOString(),fx_quiz_by:me?.id||null});
+ updateQuizStatus();toast(r.ok?"🧠 실시간 퀴즈 팝업 발사! 정답을 맞히면 칭호를 받아요":"로컬에만 저장했어요. Supabase 연결을 확인해 주세요");
+}
+async function stopQuizSend(){
+ const r=await gsSave({fx_quiz_on:false,fx_quiz_id:null});
+ updateQuizStatus();toast(r.ok?"⏹ 모든 화면의 퀴즈 팝업을 껐어요":"로컬에서 퀴즈를 껐어요");
+}
+function stopPreviewFx(){
+ if(window.ONFX){ONFX.stop("preview");ONFX.stopBanner("preview");ONFX.stop("previewfull");ONFX.stopBanner("previewfull")}
+ clearTimeout(_fxPrevTimer);
+ const hint=$("#fxStageHint");if(hint)hint.style.opacity="1";
+ const fs=$("#fxFullStop");if(fs)fs.classList.remove("on");
+}
+function previewFx(type,full){
+ if(!window.ONFX)return toast("이펙트 엔진을 불러오지 못했어요");
+ stopPreviewFx();
+ const stage=$("#fxStage"),opts={duration:5};
+ if(type==="emojibomb")opts.emoji=fxBombEmoji();
+ if(type==="luckybox"){opts.fxId="preview-"+Date.now()+"-"+Math.random().toString(36).slice(2,6);opts.isOpened=()=>false}
+ _fxLastPrev={type,opts};
+ let ok=false;
+ if(full){const fs=$("#fxFullStop");if(fs)fs.classList.add("on");ok=ONFX.start(type,Object.assign({},opts),"previewfull")}
+ else{if(!stage)return;ok=ONFX.start(type,Object.assign({},opts,{container:stage}),"preview")}
+ if(!ok){toast((window.ONFX.reduced&&ONFX.reduced())?"움직임 줄이기 설정이라 미리보기를 건너뛰었어요":"미리보기를 표시하지 못했어요");return}
+ if(!full){const hint=$("#fxStageHint");if(hint)hint.style.opacity="0"}
+ _fxPrevTimer=setTimeout(stopPreviewFx,5300);
+}
+function previewFull(){
+ if(!_fxLastPrev)return toast("먼저 카드에서 👁 미리보기로 이펙트를 골라 주세요");
+ previewFx(_fxLastPrev.type,true);
+}
+function previewBanner(){
+ if(!window.ONFX)return toast("이펙트 엔진을 불러오지 못했어요");
+ const t=($("#fxBannerText")?.value||"").trim();if(!t)return toast("전광판에 보낼 문구를 입력하세요");
+ stopPreviewFx();
+ const stage=$("#fxStage");if(!stage)return;
+ ONFX.banner(t,{container:stage,typingMs:120},"preview");
+ const hint=$("#fxStageHint");if(hint)hint.style.opacity="0";
+ _fxPrevTimer=setTimeout(stopPreviewFx,5300);
+}
+function previewQuiz(){
+ const d=collectQuiz();if(d.err)return toast(d.err);
+ modal(`<h3 style="text-align:center">🧠 퀴즈 미리보기</h3><div class="qzprev"><small class="m">온결 실시간 퀴즈</small><b>${esc(d.q)}</b>${d.mode==="text"?`<input placeholder="정답 입력" disabled><small class="m">정답: ${esc(d.ansText)}</small>`:`<div class="row" style="flex-wrap:wrap;gap:6px">${d.choices.map((c,i)=>`<span class="chip ${i===d.ans?"on":""}" style="font-size:13px">${i+1}. ${esc(c)}</span>`).join("")}</div><small class="m">정답: ${d.ans+1}번 · 보상: ${esc((d.emoji||"🧠")+" "+(d.title||""))}</small>`}<button class="btn" onclick="closeM();previewFx('confetti')">🎉 정답 맞췄을 때 효과 보기</button></div>`);
+}
+addEventListener("keydown",e=>{if(e.key==="Escape"&&view==="fx"&&_fxLastPrev)stopPreviewFx()});
 
 boot();
 </script></body></html>
