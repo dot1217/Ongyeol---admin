@@ -274,10 +274,8 @@ async function loadGS(){
 }
 async function gsSave(patch){
  const nowIso=new Date().toISOString(),next=gsNorm(Object.assign({},GS||{},patch,{updated_at:nowIso}));
- if(!GS_ERR){
-  try{const{data,error}=await sb.from("ongyeol_global_settings").upsert(Object.assign({id:1},next),{onConflict:"id"}).select().single();if(error)throw new Error(error.message||error.code||"저장 오류");GS=gsNorm(data);store.set("ong_gs_local","");return {ok:true,data:GS}}
-  catch(e){GS_ERR=e.message||String(e)}
- }
+ try{const{data,error}=await sb.from("ongyeol_global_settings").upsert(Object.assign({id:1},next),{onConflict:"id"}).select().single();if(error)throw new Error(error.message||error.code||"저장 오류");GS=gsNorm(data);GS_ERR="";store.set("ong_gs_local","");return {ok:true,data:GS}}
+ catch(e){GS_ERR=e.message||String(e)}
  GS=next;store.set("ong_gs_local",JSON.stringify(GS));return {ok:false,data:GS};
 }
 function gsChan(){
